@@ -21,6 +21,19 @@ public sealed class FourRoleAccessMatrixTests
     }
 
     [Fact]
+    public async Task SwaggerUiAndOpenApiSpec_Return200()
+    {
+        await using var factory = new TestApiFactory();
+        var client = factory.CreateSecureClient();
+
+        var specRes = await client.GetAsync("/openapi/v1.json");
+        Assert.Equal(HttpStatusCode.OK, specRes.StatusCode);
+
+        var swaggerRes = await client.GetAsync("/swagger/index.html");
+        Assert.Equal(HttpStatusCode.OK, swaggerRes.StatusCode);
+    }
+
+    [Fact]
     public async Task UnauthenticatedRequest_Returns401WithSessionChallenge()
     {
         await using var factory = new TestApiFactory();

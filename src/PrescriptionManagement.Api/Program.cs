@@ -32,11 +32,15 @@ if (args.Contains("--seed", StringComparer.OrdinalIgnoreCase))
 
 app.UseExceptionHandler();
 
-if (app.Environment.IsDevelopment())
+app.MapOpenApi();
+app.UseSwaggerUI(options =>
 {
-    app.MapOpenApi();
-}
+    options.SwaggerEndpoint("/openapi/v1.json", "Drugs 4U Prescription Management API v1");
+    options.RoutePrefix = "swagger";
+    options.DocumentTitle = "Drugs 4U Prescription Management API — Swagger";
+});
 
+app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
 app.MapPrescriptionApi();
 
 app.Run();

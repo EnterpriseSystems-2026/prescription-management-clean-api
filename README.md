@@ -6,7 +6,7 @@ COMP70047 Enterprise Systems MSc project — ASP.NET Core 10 Web API built with 
 
 | Component | Live URL / Repository | Hosting Tier |
 |---|---|---|
-| **Clean API (.NET 10)** | https://prescription-management-clean-api.onrender.com (`/health/ready`) | Render Free (Docker) |
+| **Clean API (.NET 10)** | https://prescription-management-clean-api.onrender.com/swagger (`/health/ready`, `/openapi/v1.json`) | Render Free (Docker) |
 | **Staff Web App (v2)** | https://prescription-management-web-v2.chamara-iresh.workers.dev · [Repo](https://github.com/EnterpriseSystems-2026/prescription-management-web-v2) | Cloudflare Workers Free |
 | **Playwright E2E (v2)** | [EnterpriseSystems-2026/prescription-management-e2e-v2](https://github.com/EnterpriseSystems-2026/prescription-management-e2e-v2) | GitHub Actions Free |
 | **Cloud Database** | TiDB Cloud Starter (MySQL 8.0-compatible, `eu-central-1`) | TiDB Starter Free (\$0/mo) |

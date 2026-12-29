@@ -26,7 +26,8 @@ public sealed class TestApiFactory : WebApplicationFactory<Program>
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        builder.UseEnvironment("Development");
+        builder.UseEnvironment("Testing");
+        builder.UseSetting("ConnectionStrings:DefaultConnection", "");
         builder.ConfigureServices(services =>
         {
             services.RemoveAll<DbContextOptions<PrescriptionDbContext>>();
