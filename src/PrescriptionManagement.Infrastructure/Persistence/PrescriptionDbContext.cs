@@ -1,12 +1,24 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using PrescriptionManagement.Domain.Entities;
 
 namespace PrescriptionManagement.Infrastructure.Persistence;
 
+public sealed class DateOnlyToDateTimeConverter()
+    : ValueConverter<DateOnly, DateTime>(
+        d => d.ToDateTime(TimeOnly.MinValue),
+        dt => DateOnly.FromDateTime(dt));
+
 public sealed class PrescriptionDbContext(DbContextOptions<PrescriptionDbContext> options) : DbContext(options)
 {
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        configurationBuilder.Properties<DateOnly>()
+            .HaveConversion<DateOnlyToDateTimeConverter>()
+            .HaveColumnType("date");
+    }
     public DbSet<Staff> Staff => Set<Staff>();
     public DbSet<StaffAccount> StaffAccounts => Set<StaffAccount>();
     public DbSet<Store> Stores => Set<Store>();

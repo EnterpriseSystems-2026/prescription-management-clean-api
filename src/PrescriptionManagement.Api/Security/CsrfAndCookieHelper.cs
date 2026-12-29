@@ -40,12 +40,14 @@ public static class CsrfAndCookieHelper
 
     public static void RequireCsrfAndOrigin(HttpContext context, IConfiguration configuration)
     {
-        var allowedOrigin = configuration["Sessions:Origin"];
-        if (!string.IsNullOrWhiteSpace(allowedOrigin) &&
+        var allowedOriginsRaw = configuration["Sessions:Origin"];
+        if (!string.IsNullOrWhiteSpace(allowedOriginsRaw) &&
             context.Request.Headers.TryGetValue("Origin", out var originValues))
         {
             var origin = originValues.ToString();
-            if (!string.Equals(origin, allowedOrigin, StringComparison.OrdinalIgnoreCase))
+            var allowedOrigins = allowedOriginsRaw
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            if (!allowedOrigins.Any(o => string.Equals(origin, o, StringComparison.OrdinalIgnoreCase)))
             {
                 throw ApiProblemException.Forbidden(ProblemCodes.AccessDenied);
             }
